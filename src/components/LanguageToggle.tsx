@@ -2,8 +2,8 @@ import React from 'react';
 import { Globe } from 'lucide-react';
 
 interface LanguageToggleProps {
-  language: string;
-  setLanguage: (lang: string) => void;
+  language: 'english' | 'kannada';
+  setLanguage: (lang: 'english' | 'kannada') => void;
 }
 
 const LanguageToggle: React.FC<LanguageToggleProps> = ({ language, setLanguage }) => {

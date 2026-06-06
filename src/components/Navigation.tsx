@@ -2,13 +2,17 @@ import React from 'react';
 import { Home, Camera, TrendingUp, Building, Mic, MessageSquare } from 'lucide-react';
 
 interface NavigationProps {
-  activeTab: string;
-  setActiveTab: (tab: string) => void;
-  language: string;
+  activeTab: 'dashboard' | 'diagnosis' | 'market' | 'schemes' | 'voice' | 'query';
+  setActiveTab: (tab: 'dashboard' | 'diagnosis' | 'market' | 'schemes' | 'voice' | 'query') => void;
+  language: 'english' | 'kannada';
 }
 
 const Navigation: React.FC<NavigationProps> = ({ activeTab, setActiveTab, language }) => {
-  const navItems = [
+  const navItems: Array<{
+    id: NavigationProps['activeTab'];
+    icon: React.ComponentType<{ size?: number; className?: string }>;
+    label: { english: string; kannada: string };
+  }> = [
     { id: 'dashboard', icon: Home, label: { english: 'Home', kannada: 'ಮುಖ್ಯ' } },
     { id: 'diagnosis', icon: Camera, label: { english: 'Diagnose', kannada: 'ರೋಗ ಪರೀಕ್ಷೆ' } },
     { id: 'market', icon: TrendingUp, label: { english: 'Market', kannada: 'ಮಾರುಕಟ್ಟೆ' } },
@@ -37,7 +41,7 @@ const Navigation: React.FC<NavigationProps> = ({ activeTab, setActiveTab, langua
               >
                 <Icon size={20} className="mb-1" />
                 <span className="text-xs font-medium">
-                  {item.label[language as keyof typeof item.label]}
+                  {item.label[language]}
                 </span>
               </button>
             );
