@@ -10,11 +10,14 @@ import {
   LanguageToggle
 } from './components';
 
+type Language = 'english' | 'kannada';
+type TabKey = 'dashboard' | 'diagnosis' | 'market' | 'schemes' | 'voice' | 'query';
+
 function App() {
-  const [activeTab, setActiveTab] = useState('dashboard');
-  const [language, setLanguage] = useState('english');
+  const [activeTab, setActiveTab] = useState<TabKey>('dashboard');
+  const [language, setLanguage] = useState<Language>('english');
   const [farmerName] = useState('');
-  const tabLabels = {
+  const tabLabels: Record<Language, Record<TabKey, { title: string; subtitle: string }>> = {
     english: {
       dashboard: { title: 'Dashboard', subtitle: 'Daily farm overview and quick actions' },
       diagnosis: { title: 'Crop Diagnosis', subtitle: 'Upload photos and detect crop issues early' },
@@ -32,7 +35,8 @@ function App() {
       query: { title: 'ಸಹಾಯ ಕೇಂದ್ರ', subtitle: 'ಪ್ರಶ್ನೆ ಕಳುಹಿಸಿ ಮಾರ್ಗದರ್ಶನ ಪಡೆಯಿರಿ' }
     }
   };
-  const currentTabContent = tabLabels[language as keyof typeof tabLabels][activeTab as keyof (typeof tabLabels)['english']];
+  const languageContent = tabLabels[language] ?? tabLabels.english;
+  const currentTabContent = languageContent[activeTab] ?? languageContent.dashboard;
 
   const renderActiveComponent = () => {
     try {
@@ -74,7 +78,7 @@ function App() {
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-green-800">Project Kisan</h1>
-                <p className="text-xs md:text-sm text-green-700">
+                <p className="text-sm md:text-base text-green-700">
                   {language === 'english' ? 'Smart guidance for better farming decisions' : 'ಉತ್ತಮ ಕೃಷಿ ನಿರ್ಧಾರಗಳಿಗೆ ಸ್ಮಾರ್ಟ್ ಮಾರ್ಗದರ್ಶನ'}
                 </p>
               </div>
